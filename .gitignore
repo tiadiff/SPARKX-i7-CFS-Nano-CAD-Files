@@ -1,11 +1,11 @@
-# Copie di sicurezza e blocchi di FreeCAD
+# FreeCAD backups and lock files
 *.[Ff][Cc][Bb][Aa][Kk]
 *.[Ff][Cc][Ss][Tt][Dd][0-9]*
 *.lock
 *.tmp
 *~
 
-# File di sistema
+# Operating system files
 .DS_Store
 Thumbs.db
 Desktop.ini

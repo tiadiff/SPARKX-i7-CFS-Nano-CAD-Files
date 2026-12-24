@@ -1,32 +1,55 @@
 # SPARKX i7 w/ or w/o CFS Nano - CAD Files
 
-Due configurazioni per studiare la disposizione della stampante e progettare accessori. I modelli sono autonomi: non servono la base Atlante, l’impalcatura o altri file del progetto di partenza.
+Compare the **Creality SPARKX i7 3D printer** with and without the **CFS Nano**. These unofficial FreeCAD models and STL meshes share the same origin, so you can overlay them to see how much space the spool holders, four spools and tubing add to the printer. Use them to plan a workbench layout, design accessories or build a scene in Blender.
 
-![La stessa stampante a sinistra senza accessori e a destra con il gruppo CFS Nano, i portabobine e i tubi](anteprima.png)
+![Creality SPARKX i7 3D printer on the left, and the same printer with the CFS Nano, spool holders, four spools and PTFE tubes on the right](preview.png)
 
-| Configurazione | FreeCAD | Mesh STL | Triangoli STL | Ingombro statico X × Y × Z in mm |
+## Models and dimensions
+
+Each file contains a complete configuration. You only need one file to get started.
+
+| Configuration | FreeCAD | Binary STL | STL triangles | Static dimensions, X × Y × Z (mm) |
 | :--- | :--- | :--- | ---: | :--- |
-| SPARKX i7 | [Stampante](i7/SPARKX-i7.FCStd) | [STL](i7/SPARKX-i7.stl) | 556.653 | 469,6 × 431,3 × 456,3 |
-| SPARKX i7 + CFS Nano | [Assieme](i7-cfs-nano/SPARKX-i7-CFS-Nano.FCStd) | [STL](i7-cfs-nano/SPARKX-i7-CFS-Nano.stl) | 751.957 | 547,9 × 537,9 × 648,5 |
+| SPARKX i7 without CFS Nano | [Printer](i7/SPARKX-i7.FCStd) | [Printer mesh](i7/SPARKX-i7.stl) | 556,653 | 469.6 × 431.3 × 456.3 |
+| SPARKX i7 with CFS Nano | [Assembly](i7-cfs-nano/SPARKX-i7-CFS-Nano.FCStd) | [Assembly mesh](i7-cfs-nano/SPARKX-i7-CFS-Nano.stl) | 751,957 | 547.9 × 537.9 × 648.5 |
 
-**Il CFS Nano non è un CAD ufficiale Creality.** Il modulo, i supporti e i percorsi dei tubi e dei cavi sono ricostruiti da una guida di montaggio e da fotografie. Il progetto di origine indica un’incertezza di circa **±20 mm** per il gruppo. Le dimensioni in tabella descrivono le mesh in questa posa; non comprendono tutta la corsa del piatto e della testa né gli spazi di servizio. Verificare gli accoppiamenti sulla macchina reale.
+> [!IMPORTANT]
+> **The CFS Nano assembly is a reconstruction, not an official Creality CAD model.** The module, supports, tubing and cable routes were modeled from an assembly guide and photographs. The source project estimates an uncertainty of **±20 mm** for this assembly.
+>
+> The dimensions describe the models in the pose shown, not the space needed to operate the printer. Allow extra room for full bed and toolhead travel, moving tubes and cables, and maintenance. Check critical dimensions and mounting points on the physical printer before making parts.
 
-## Quale file usare
+## Open the models
 
-- **FreeCAD**: la stampante è una mesh, non un solido parametrico. Nell’assieme, il gruppo CFS Nano contiene 14 oggetti separati in cinque sottogruppi: modulo e staffa, portabobine, quattro bobine, tubi PTFE e cablaggi. Si possono nascondere le sole bobine o l’intero gruppo.
-- **STL binario**: importare in **millimetri**. Ogni STL rappresenta la configurazione completa, senza colori o struttura ad albero. Sono riferimenti di ingombro, non pezzi da stampare né volumi chiusi garantiti.
-- **STEP Creality**: per la geometria CAD della sola macchina consultare [l’assieme originale](https://github.com/CrealityOfficial/SPARKX_I7/blob/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/mechanical/step/sparkx-i7-assembly.stp). Non è necessario scaricarlo per aprire questi modelli.
+### FreeCAD
 
-## Posizionamento e provenienza
+Open either FreeCAD document with **File → Open**. The printer is a mesh, not a parametric solid. In the CFS Nano assembly, 14 objects are organized into five groups: module and bracket, spool holders, four spools, PTFE tubes and cables. Select a group in the tree and press **Space** to toggle its visibility. For example, hide just the four spools to see the holders.
 
-L’origine XY è al centro dei quattro piedini. Il piano di appoggio è a quota zero, Z è rivolto verso l’alto e il frontale verso Y negativo. È stata rimossa la stessa traslazione verticale di 66,7 mm da stampante e kit, mantenendo l’orientamento del progetto. Per sovrapporre le varianti non ricentrarle separatamente.
+### Blender
 
-- **Stampante**: oggetto `SagomaI7` della base Atlante B64, derivato dal [modello meccanico SPARKX i7 di Creality](https://github.com/CrealityOfficial/SPARKX_I7/tree/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/mechanical). Sono conservati tutti i 277.560 vertici e i 556.653 triangoli della mesh di riferimento, senza decimazione. La versione alleggerita dell’impalcatura non è stata usata.
-- **Kit**: gruppo `CFSeBobine` dell’impalcatura B64.2, famiglia 77–79. Sono esclusi i moduli aggiuntivi della postazione, i volumi di rispetto e le dime.
-- **Verifica**: i dati interni della mesh della stampante sono identici all’originale in entrambi i documenti FreeCAD. I primi 556.653 triangoli dei due STL coincidono, nello stesso ordine e nelle stesse coordinate. Il kit aggiunge 195.304 triangoli.
+The STL coordinates are in **millimeters**. For a metric Blender scene with **Unit Scale** set to `1.0` (one meter per Blender unit):
 
-## Licenza e attribuzione
+1. Choose **File → Import → STL** and select the printer or assembly mesh.
+2. Set **Scale** to `0.001`, turn **Scene Unit** off and use **Y Forward** and **Z Up**.
+3. Check the imported object's X dimension. It should be about **469.6 mm** without the CFS Nano or **547.9 mm** with it.
 
-Modello meccanico SPARKX i7: Copyright © 2026 深圳市创想三维科技股份有限公司 (Creality). Questa raccolta è indipendente e non è una pubblicazione ufficiale Creality.
+If you import both meshes, leave their origins unchanged to keep the printers aligned. See the [Blender STL importer settings](https://docs.blender.org/manual/en/5.2/files/import_export/stl.html) for other scene units.
 
-I modelli derivati sono distribuiti secondo la [Open Community License v1.1](LICENSE) (OCL v1.1), senza condizioni aggiuntive, come indicato nell’[avviso di licenza del produttore](https://github.com/CrealityOfficial/SPARKX_I7/blob/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/LICENSE). Il testo integrale disciplina la condivisione dei derivati e le limitazioni per l’uso commerciale.
+### Autodesk Fusion and other mesh tools
+
+In Fusion, use **Insert Mesh** and set the import unit to **millimeters**. In other tools, import the STL at its original size in millimeters. STL files do not preserve the FreeCAD groups or colors. These are spatial references, not print-ready parts or guaranteed watertight solids.
+
+For the manufacturer's CAD geometry of the printer alone, see [Creality's original STEP assembly](https://github.com/CrealityOfficial/SPARKX_I7/blob/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/mechanical/step/sparkx-i7-assembly.stp). You do not need that file to use these models.
+
+## Coordinates and sources
+
+The XY origin is centered between the four feet. The support plane is at **Z = 0**, positive Z points up and the printer faces negative Y. Both configurations were lowered by 66.7 mm to remove the height of the Atlante base without changing the original orientation.
+
+- **Printer:** The `SagomaI7` object from the Atlante B64 base project was derived from [Creality's SPARKX i7 mechanical model](https://github.com/CrealityOfficial/SPARKX_I7/tree/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/mechanical). It retains all 277,560 vertices and 556,653 triangles of the original reference mesh. The simplified mesh from the frame project was not used.
+- **CFS Nano:** The `CFSeBobine` group comes from the B64.2 frame project, modules 77–79. The workstation base, frame, add-on modules, clearance envelopes and jigs are not included. Neither model depends on the original project files.
+- **Verification:** The embedded printer mesh matches the source mesh byte for byte in both FreeCAD documents. The first 556,653 triangles of the two STL files have identical coordinates and ordering. The CFS Nano assembly adds 195,304 triangles.
+
+## License and attribution
+
+SPARKX i7 mechanical model: Copyright © 2026 深圳市创想三维科技股份有限公司 (Creality). This is an independent project, not an official Creality release.
+
+The derivative models are distributed under the [Open Community License v1.1](LICENSE) (OCL v1.1), with no additional conditions, as stated in [Creality's license notice](https://github.com/CrealityOfficial/SPARKX_I7/blob/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/LICENSE). See the full license for redistribution requirements and restrictions on commercial use.
