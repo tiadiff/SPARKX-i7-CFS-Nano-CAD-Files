@@ -1,4 +1,4 @@
-# SPARKX i7 w/ or w/o CFS Nano - CAD Files
+# Creality SPARKX i7 CAD and STL files, with or without CFS Nano
 
 Compare the **Creality SPARKX i7 3D printer** with and without the **CFS Nano**. These unofficial FreeCAD models and STL meshes share the same origin, so you can overlay them to see how much space the spool holders, four spools and tubing add to the printer. Use them to plan a workbench layout, design accessories or build a scene in Blender.
 
@@ -47,6 +47,17 @@ The XY origin is centered between the four feet. The support plane is at **Z = 0
 - **Printer:** The `SagomaI7` object from the Atlante B64 base project was derived from [Creality's SPARKX i7 mechanical model](https://github.com/CrealityOfficial/SPARKX_I7/tree/1a4e5a87a7f6e6f950b192a888c6bcc0dd9d2760/mechanical). It retains all 277,560 vertices and 556,653 triangles of the original reference mesh. The simplified mesh from the frame project was not used.
 - **CFS Nano:** The `CFSeBobine` group comes from the B64.2 frame project, modules 77–79. The workstation base, frame, add-on modules, clearance envelopes and jigs are not included. Neither model depends on the original project files.
 - **Verification:** The embedded printer mesh matches the source mesh byte for byte in both FreeCAD documents. The first 556,653 triangles of the two STL files have identical coordinates and ordering. The CFS Nano assembly adds 195,304 triangles.
+
+## More for the Creality SparkX i7
+
+| Project | What it is for |
+| :--- | :--- |
+| [CronoPrint](https://github.com/tiadiff/Creality-SparkX-CronoPrint) | Print history, costs, filament spools, statistics and maintenance |
+| [Vision AI](https://github.com/tiadiff/Creality-Print-VisionAI) | Spaghetti detection and a sharper camera inside Creality Print |
+| [Tray widget](https://github.com/tiadiff/creality-sparkx-widgety) | The state of the print next to the Windows clock |
+| [Melody Studio](https://github.com/tiadiff/Creality-PrintMelody) | Your own start, end and alert sounds |
+| [Pen Plotter Studio](https://github.com/tiadiff/Creality-SparkX-PenPlotter) | Drawings on paper, with a pen in place of the nozzle |
+| [Creality Print optimizer](https://github.com/tiadiff/Creality-SparkX-Optimizer) | Fixes for slow startup, freezes and crashes of Creality Print 7.3 |
 
 ## License and attribution
 
